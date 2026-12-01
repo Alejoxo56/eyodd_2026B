@@ -1,0 +1,101 @@
+# Importando nodo
+from S02T0201_insercion import Node
+
+# Creando la clase de una lista enlazada
+
+class SinglyLinkList:
+    # constructor 
+    def __init__ (self):
+        self.head = None
+        self.tail= None
+        self.size = 0
+    # metodo de inserción de nodo en la lista 
+    def append(self, data):
+        # Creo el nodo cada q se insertA un dato
+        new_node = Node(data)
+
+        # Si hay un tail, en nuevo nodo
+        #pasa a ser el nuevo teil
+        if self.tail:
+            self.tail.next = new_node
+            self.tail = new_node
+        #
+        else:
+            self.tail = new_node
+            self.head = new_node
+        # se incrementa size en 1
+        self.size += 1
+
+    # insertando en posición intermedia 
+    def append_at_location(self,data, index):
+        if index < 1 or index > self.size + 1:
+            raise IndexError(f"Indice {index} fuera de rango")
+
+        #crear un nuevo nodo
+        new_node = Node(data)
+        # insertar al inicio de la lista
+        if index == 1:
+            new_node = self.head
+            self.head = new_node
+            if self.tail == None:
+                self.tail = new_node
+            # aumenta en 1 el tamaño
+            self.size += 1
+        #creando variables de control 
+        # para las secciones intermedias
+        current = self.head
+        prev = None
+        position = 1
+
+        #traversal (recorrido)
+        while current is not None and position < index:
+            prev = current
+            current = current.next
+            position += 1
+        #llegando a la posición
+        # Estoy al final ?
+        if current is None:
+            prev.nex = new_node
+            self.tail = new_node
+            self.size +1
+            return
+
+        
+        # Si llegamos a una posición 
+        #intermedia
+
+        new_node.next = current
+        prev.node = new_node
+        self.size += 1
+    # funcion de impresión
+    def print_list(self):
+        current = self.head
+        while current:
+            print(current.data)
+            current = current.next
+
+# 1 Creo funcion principal
+def main():
+    # creando una instancia de una lista enlazada
+    my_list = SinglyLinkList()
+    
+    # agregar elemntos a la lista 
+    my_list.append("Strong bread flour")
+    my_list.append("Fresh baker's yeast")
+    my_list.append("sugar")
+    my_list.append("Eggs")
+    # recorrer la lista 
+    
+    #imprimiendo lista 
+    my_list.print_list()
+
+    print("\n----Insertando dato intermedio---")
+
+    my_list.append_at_location("salt", 2)
+
+    my_list.print_list()
+
+
+# Evaluo el valor de __name__
+if __name__ == "__main__":
+    main()
